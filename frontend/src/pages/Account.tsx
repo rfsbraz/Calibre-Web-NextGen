@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Mail, Globe, KeyRound, Check, CheckCheck, ChevronRight, Smartphone, Trash2, Copy, PenLine } from 'lucide-react';
+import { Mail, Globe, KeyRound, Check, CheckCheck, ChevronRight, Smartphone, Trash2, Copy, PenLine, Settings } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'wouter';
 import {
@@ -18,7 +18,7 @@ import { PasswordInput } from '../components/PasswordInput';
 import { PasswordPolicyHint } from '../components/PasswordPolicyHint';
 import { passwordRequirementsText } from '../lib/passwordPolicy';
 import { ApiError } from '../lib/api';
-import { apiGet } from '../lib/api';
+import { apiGet, apiUrl } from '../lib/api';
 import { UI_BODY_FONTS, UI_DISPLAY_FONTS } from '../lib/fonts';
 import { THEMES, resolveTheme } from '../lib/themes';
 import { HardcoverKeyCard } from '../components/HardcoverKeyCard';
@@ -245,6 +245,15 @@ export function Account() {
     });
   };
 
+  const chooseAutoAdd = (enabled: boolean) => {
+    setLibraryModeError('');
+    updateLibraryMode.mutate({ auto_add_new_books: enabled }, {
+      onSuccess: () => announce(enabled
+        ? t('New books will be added to your library.') : t('New books are no longer added to your library.')),
+      onError: (err) => setLibraryModeError(err instanceof ApiError ? err.message : t('Could not save.')),
+    });
+  };
+
   const chooseLibraryMode = (mode: 'monolibrary' | 'personal_library') => {
     if (mode === account.library_mode || updateLibraryMode.isPending) return;
     const confirmText = mode === 'monolibrary'
@@ -254,7 +263,7 @@ export function Account() {
         : t('Start My Library? It begins as everything you can see now, so nothing changes until you remove books yourself. Your e-reader keeps the same books at its next update.');
     if (!window.confirm(confirmText)) return;
     setLibraryModeError('');
-    updateLibraryMode.mutate(mode, {
+    updateLibraryMode.mutate({ mode }, {
       onSuccess: () => announce(t(mode === 'monolibrary'
         ? 'You now see the global library.' : 'Your library now shows your selection.')),
       onError: (err) => setLibraryModeError(err instanceof ApiError ? err.message : t('Could not save.')),
@@ -332,6 +341,15 @@ export function Account() {
                 <span className={styles.scopeText}><strong>{t('My Library')}</strong>
                   <small>{t('Only the books you choose. Add them from the global library; remove them any time.')}</small></span>
               </label>
+              {account.library_mode === 'personal_library' && (
+                <label className={`${styles.scopeOption} ${styles.scopeNested}`}>
+                  <input type="checkbox" checked={account.auto_add_new_books}
+                    disabled={updateLibraryMode.isPending}
+                    onChange={(event) => chooseAutoAdd(event.currentTarget.checked)} />
+                  <span className={styles.scopeText}><strong>{t('Add every new book automatically')}</strong>
+                    <small>{t('Each book added to the server from now on joins your library too. Books you remove stay removed.')}</small></span>
+                </label>
+              )}
             </>
           ) : <p className={styles.muted}>{t('Your library contents are managed by an administrator.')}</p>}
         </fieldset>
@@ -779,6 +797,18 @@ export function Account() {
         <span className={appPwMsg ? (appPwMsg.ok ? styles.msgOk : styles.msgErr) : undefined} role="status">
           {appPwMsg?.text}
         </span>
+      </section>
+
+      <section className={styles.card} aria-labelledby="more-settings-title">
+        <h2 id="more-settings-title" className={styles.cardTitle}>
+          <Settings size={16} aria-hidden="true" focusable={false} /> {t('More settings')}
+        </h2>
+        <p className={styles.hint}>
+          {t('Some of your settings are still on the classic profile page, such as sending new books to your e-reader automatically, linked sign-ins and the order of the OPDS menu.')}
+        </p>
+        <div className={styles.deviceActions}>
+          <a href={apiUrl('/me')} className={styles.pairLink}>{t('Open the classic profile page')}</a>
+        </div>
       </section>
     </main>
   );

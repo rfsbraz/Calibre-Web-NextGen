@@ -3183,6 +3183,14 @@ msgid "SSL"
 msgstr "SSL"
 
 #: cps/spa_strings.py
+msgid "Series A–Z"
+msgstr ""
+
+#: cps/spa_strings.py
+msgid "Series Z–A"
+msgstr ""
+
+#: cps/spa_strings.py
 msgid "Series order"
 msgstr "Kolejność w cyklu"
 
@@ -3301,15 +3309,6 @@ msgstr ""
 msgid "Adding…"
 msgstr ""
 
-#: cps/spa_strings.py
-msgid "Add book to this library"
-msgstr ""
-
-#: cps/spa_strings.py
-#, python-brace-format
-msgid "Added book {book} to {name}."
-msgstr ""
-
 #: cps/spa_strings.py cps/templates/config_edit.html
 #: cps/templates/config_view_edit.html cps/templates/user_edit.html
 #: cps/templates/user_table.html
@@ -3361,6 +3360,93 @@ msgid ""
 msgstr ""
 
 #: cps/spa_strings.py
+msgid "Add to a user's library"
+msgstr ""
+
+#: cps/spa_strings.py
+msgid "Add to this library"
+msgstr ""
+
+#: cps/spa_strings.py
+msgid "Books this account may have but does not. Select the ones to add."
+msgstr ""
+
+#: cps/spa_strings.py
+msgid "In this library"
+msgstr ""
+
+#: cps/spa_strings.py
+msgid "Remove from this library"
+msgstr ""
+
+#: cps/spa_strings.py
+#, python-brace-format
+msgid ""
+"Remove {n} selected book(s) from {name}'s library? They also leave {name}'s "
+"regular shelves and, with Kobo's built-in sync, {name}'s Kobo devices at the "
+"next sync. Highlights, notes, bookmarks, and reading progress are kept, and "
+"nothing is deleted from the global library."
+msgstr ""
+
+#: cps/spa_strings.py
+msgid "The books chosen for this account. Select the ones to take out."
+msgstr ""
+
+#: cps/spa_strings.py
+msgid ""
+"The last book cannot be removed unless this user can browse the global "
+"library."
+msgstr ""
+
+#: cps/spa_strings.py
+msgid "This library already has every book the account may have."
+msgstr ""
+
+#: cps/spa_strings.py
+msgid ""
+"This user's restrictions hide this book, or they hid or archived it "
+"themselves."
+msgstr ""
+
+#: cps/spa_strings.py
+msgid "Title, author, series, tag or book ID"
+msgstr ""
+
+#: cps/spa_strings.py
+msgid "View and change this library"
+msgstr ""
+
+#: cps/spa_strings.py
+#, python-brace-format
+msgid "View and change {name}'s library"
+msgstr ""
+
+#: cps/spa_strings.py
+#, python-brace-format
+msgid "{name}'s library"
+msgstr ""
+
+#: cps/spa_strings.py
+#, python-brace-format
+msgid "{n} book(s) added to {name}'s library."
+msgstr ""
+
+#: cps/spa_strings.py
+#, python-brace-format
+msgid "{n} book(s) removed from {name}'s library."
+msgstr ""
+
+#: cps/spa_strings.py
+#, python-brace-format
+msgid "{succeeded} book(s) added to {name}'s library; {failed} failed."
+msgstr ""
+
+#: cps/spa_strings.py
+#, python-brace-format
+msgid "{succeeded} book(s) removed from {name}'s library; {failed} failed."
+msgstr ""
+
+#: cps/spa_strings.py
 #, python-brace-format
 msgid "The server rejected a batch as too large (maximum {max} books)."
 msgstr ""
@@ -3386,10 +3472,6 @@ msgstr ""
 
 #: cps/spa_strings.py cps/templates/user_edit.html
 msgid "Everything on the server, including every new book added to it."
-msgstr ""
-
-#: cps/spa_strings.py
-msgid "Enter a valid book ID."
 msgstr ""
 
 #: cps/spa_strings.py
@@ -6857,6 +6939,11 @@ msgid ""
 msgstr ""
 
 #: cps/spa_strings.py
+#, python-brace-format
+msgid "Cover: {size}"
+msgstr ""
+
+#: cps/spa_strings.py
 msgid "Cover updated from the selected result."
 msgstr "Zaktualizowano okładkę na podstawie wybranego wyniku."
 
@@ -8816,6 +8903,10 @@ msgid "More actions for {name}"
 msgstr ""
 
 #: cps/spa_strings.py
+msgid "More settings"
+msgstr ""
+
+#: cps/spa_strings.py
 msgid "Most books first"
 msgstr ""
 
@@ -9395,6 +9486,10 @@ msgid "Open the classic interface"
 msgstr "Otwórz klasyczny interfejs"
 
 #: cps/spa_strings.py
+msgid "Open the classic profile page"
+msgstr ""
+
+#: cps/spa_strings.py
 msgid "Open the link below on your signed-in device."
 msgstr "Otwórz poniższy link na zalogowanym urządzeniu."
 
@@ -9424,6 +9519,13 @@ msgstr ""
 #: cps/spa_strings.py
 msgid "Opens in classic view"
 msgstr "Otwiera się w widoku klasycznym"
+
+#: cps/spa_strings.py
+msgid ""
+"Some of your settings are still on the classic profile page, such as sending "
+"new books to your e-reader automatically, linked sign-ins and the order of "
+"the OPDS menu."
+msgstr ""
 
 #: cps/spa_strings.py cps/templates/user_edit.html
 msgid "Opt in to Kobo two-way annotation sync"
@@ -12786,6 +12888,40 @@ msgstr ""
 msgid "Start My Library empty"
 msgstr ""
 
+#: cps/spa_strings.py cps/templates/user_edit.html
+msgid "Add every new book automatically"
+msgstr ""
+
+#: cps/spa_strings.py
+msgid ""
+"Each book added to the server from now on joins your library too. Books you "
+"remove stay removed."
+msgstr ""
+
+#: cps/spa_strings.py
+msgid ""
+"Each book added to the server from now on joins this library too. Books the "
+"user removes stay removed."
+msgstr ""
+
+#: cps/spa_strings.py
+msgid "New books will be added to your library."
+msgstr ""
+
+#: cps/spa_strings.py
+msgid "New books are no longer added to your library."
+msgstr ""
+
+#: cps/spa_strings.py
+#, python-brace-format
+msgid "New books will be added to {name}'s library."
+msgstr ""
+
+#: cps/spa_strings.py
+#, python-brace-format
+msgid "New books are no longer added to {name}'s library."
+msgstr ""
+
 #: cps/spa_strings.py cps/templates/custom_column_modal.html
 msgid "Apply selection"
 msgstr ""
@@ -14291,6 +14427,14 @@ msgstr "Autor A → Z"
 #: cps/templates/_book_organizer.html
 msgid "Author Z → A"
 msgstr "Autor Z → A"
+
+#: cps/templates/_book_organizer.html
+msgid "Series A → Z"
+msgstr ""
+
+#: cps/templates/_book_organizer.html
+msgid "Series Z → A"
+msgstr ""
 
 #: cps/templates/_book_organizer.html
 msgid "Published, newest first"
@@ -20876,6 +21020,12 @@ msgid ""
 "Only applies when choosing My Library above. The user starts with no books "
 "and adds what they want from the global library, so they need the global-"
 "browse role. Not available for an account that already syncs books to a Kobo."
+msgstr ""
+
+#: cps/templates/user_edit.html
+msgid ""
+"With My Library on, each book added to the server from now on joins it too. "
+"Books removed from My Library stay removed."
 msgstr ""
 
 #: cps/templates/user_edit.html
